@@ -12,7 +12,18 @@ import {startSimulator} from "./simulator.js";
 import {getCurrentMatches} from "./cricketData.js";
 
 const app=express(),server=http.createServer(app);
-app.use(cors({origin:(process.env.CLIENT_ORIGIN||"http://localhost:5173").split(","),credentials:true}));
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://krikbuzz-live-7lme.vercel.app"
+];
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+// app.use(cors({origin:(process.env.CLIENT_ORIGIN||"http://localhost:5173").split(","),credentials:true}));
 app.use(express.json({limit:"1mb"}));
 app.get("/api/health",(_,res)=>res.json({status:"ok"}));
 app.get("/api/cricket/matches",async(_,res)=>{try{res.set("Cache-Control","no-store");res.json({matches:await getCurrentMatches()});}catch(e){res.status(e.status||502).json({error:e.message});}});
