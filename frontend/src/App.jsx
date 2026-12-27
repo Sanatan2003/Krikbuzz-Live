@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState}from"react";
-const API=(import.meta.env.VITE_API_URL||"https://krikbuzz-live-8caf.onrender.com").replace(/\/$/,""),ID="demo";
+const API=(import.meta.env.VITE_API_URL||"http://localhost:7000").replace(/\/$/,""),ID="demo";
 async function api(path,opt={}){
  let r;
  try { r=await fetch(API+path,{method:opt.method||"GET",headers:{"Content-Type":"application/json",...(opt.token?{Authorization:"Bearer "+opt.token}:{})},...(opt.body?{body:JSON.stringify(opt.body)}:{})}); }
